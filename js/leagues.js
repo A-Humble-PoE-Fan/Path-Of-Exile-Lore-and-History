@@ -20,7 +20,7 @@ ERAS.splice(ERAS.findIndex(e => e.id === "atlas") + 1, 0, {
   desc: "Une ligue est une saison de jeu de quelques mois qui ajoute une nouvelle mécanique, souvent avec des personnages, des menaces et un peu de lore. Le jeu ne donne aucune date du calendrier impérial pour les ligues : elles se déroulent dans le « présent » de l'exilé, vers 1600 IC. L'année indiquée ensuite est celle de leur sortie réelle, qui sert à les ranger. Quand le lore d'une ligue remonte le temps, l'entrée est rangée dans l'ère historique correspondante."
 });
 
-const L = (name, ver, date) => ({ leagueName: `${name} (${ver})`, leagueInfo: `Sortie : ${date}` });
+const L = (name, ver, date) => ({ leagueName: name, leagueInfo: `Sortie : ${date}` });
 
 window.LEAGUE_EVENTS = [
   /* ---------- Entrées rangées dans les ères historiques ---------- */
@@ -66,7 +66,7 @@ window.LEAGUE_EVENTS = [
     places: [], src: ["leagues"] }, L("Essence", "2.4.0", "2 septembre 2016")),
   Object.assign({ id: "lg_breach", era: "leagues", date: "≈ 1600 IC · sorties 2016 → 2025", certainty: "approx", game: "both", cat: "atlas",
     title: "Breach & Keepers : les Seigneurs des Brèches et le Rêveur",
-    text: "Des brèches ouvrent sur un royaume parallèle gouverné par cinq Seigneurs des Brèches : Xoph, Tul, Esh, Uul-Netol et Chayula. Dans Keepers of the Flame, la suite directe, les Seigneurs stabilisent leur lien avec Wraeclast et fusionnent leurs forces en « Hiveborn ». L'exilé s'allie à Ailith, première des Gardiens de la Flamme, et manie les flammes du Rêveur, Chayula lui-même, devenu un allié.",
+    text: "Des brèches ouvrent sur un royaume parallèle, celui des Seigneurs des Brèches. Dans Keepers of the Flame, la suite directe, quatre d'entre eux fusionnent leurs forces pour s'ancrer à Wraeclast : leurs créatures deviennent les « Hiveborn », les nés de la ruche. Le cinquième, Chayula, le Rêveur, exclu de cette fusion, devient l'allié de l'exilé : il a fondé par les rêves les Gardiens de la Flamme, dont la première, Ailith, guide l'exilé.",
     places: [], src: ["leagues", "exp", "npcs"] }, L("Breach / Keepers", "2.5.0 · 3.27.0", "2 déc. 2016 · 31 oct. 2025")),
   Object.assign({ id: "lg_harbinger", era: "leagues", date: "≈ 1600 IC · sortie 2017", certainty: "approx", game: "poe1", cat: "atlas",
     title: "Harbinger : les Hérauts",
@@ -184,7 +184,7 @@ window.LEAGUE_EVENTS = [
   /* ---------- Ère « Les ligues » (présent de l'exilé) ---------- */
   Object.assign({ id: "lg_mirage_saresh", era: "leagues", date: "≈ 1600 IC · sortie 2026", certainty: "approx", game: "poe1", cat: "war",
     title: "Saresh revient : les Afarud et les djinns (Mirage)",
-    text: "Saresh, le nécromancien dont Orbala avait dispersé les tempêtes avec le Cor du Vastiri, réapparaît sous le nom de « Saresh de la Noirceur pleurante ». Les Afarud, une secte de parias faridun, capturent des djinns pour qu'il siphonne leur pouvoir et libère Zarokh de sa prison temporelle. L'exilé aide Varashta, la Sekhema de l'Hiver, à libérer les djinns dans le monde réel et dans le Plan astral.",
+    text: "Saresh, un nécromancien vaincu jadis par Orbala (la sekhema devenue plus tard la déesse Garukhan), qui avait dispersé ses tempêtes avec le Cor du Vastiri, réapparaît sous le nom de « Saresh de la Noirceur pleurante ». Les Afarud, des parias faridun, capturent des djinns, ces esprits maraketh liés à une pièce, pour qu'il absorbe leur pouvoir et libère Zarokh, son allié. L'exilé aide Varashta, la sekhema qui créa les premiers djinns, à les libérer.",
     places: ["vastiri"], src: ["exp", "npcs", "hist"] }, L("Mirage", "3.28.0", "6 mars 2026")),
   Object.assign({ id: "lg_mirage_atlas", era: "leagues", date: "≈ 1600 IC · sortie 2026", certainty: "approx", game: "poe1", cat: "atlas",
     title: "Mirage : l'Atlas fracturé",
@@ -196,7 +196,7 @@ window.LEAGUE_EVENTS = [
     places: ["atlas"], src: ["exp"] }, L("Allflame", "3.29.0", "24 juillet 2026")),
   Object.assign({ id: "lg_covens", era: "leagues", date: "≈ 1600 IC · sortie novembre 2026", certainty: "approx", game: "poe1", cat: "gods",
     title: "Covens of Umbra : la Reine du Covent",
-    text: "« La Reine du Covent d'Umbra cherche une fois de plus à plonger le monde dans les ténèbres. » L'exilé affronte les covenites qui tentent d'invoquer leur reine, invoque des Destins et bâtit son propre Wickerman. Les Fils de la Création modifient la réalité de l'Atlas. C'est la ligue en cours au moment de cette compilation.",
+    text: "La Reine du Covent, Mora d'Umbra, une reine des sorcières qui avait jadis éteint les étoiles d'Umbra et plongé cette terre dans des ténèbres éternelles, « cherche une fois de plus à plonger le monde dans les ténèbres ». L'exilé affronte les sorcières de son covent qui tentent de l'invoquer. C'est la ligue en cours au moment de cette compilation.",
     places: [], src: ["exp", "leagues"] }, L("Covens", "3.30.0", "13 novembre 2026")),
 
   /* ---------- PoE2 : ligues d'accès anticipé ---------- */
