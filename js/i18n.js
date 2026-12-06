@@ -13,11 +13,21 @@
   "use strict";
   window.I18N_COMPLETE = true;
 
+  /* Langues proposées (un drapeau par langue dans l'en-tête).
+     Pour en ajouter une : une ligne ici, puis ses fichiers de traduction et leur application. */
+  window.LANGS = [
+    { code: "fr", name: "Français",
+      flag: '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></svg>' },
+    { code: "en", name: "English",
+      flag: '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flag-uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#flag-uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>' }
+  ];
+  const known = c => window.LANGS.some(l => l.code === c);
+
   let lang = "fr";
   try { lang = localStorage.getItem("lang") || "fr"; } catch (e) {}
-  const m = /[?&]lang=(fr|en)\b/.exec(location.search);
-  if (m) { lang = m[1]; try { localStorage.setItem("lang", lang); } catch (e) {} }
-  if (lang !== "en") lang = "fr";
+  const m = /[?&]lang=([a-z]{2})\b/.exec(location.search);
+  if (m && known(m[1])) { lang = m[1]; try { localStorage.setItem("lang", lang); } catch (e) {} }
+  if (!known(lang)) lang = "fr";
   window.LANG = lang;
   document.documentElement.lang = lang;
 

@@ -693,12 +693,18 @@
     }));
     document.title = T(document.title);
     if (!window.I18N_BUTTON) return;
-    const other = window.LANG === "en" ? "fr" : "en";
-    const b = el("button", { type: "button", class: "lang-btn", lang: other,
-      title: other === "en" ? "Read this site in English" : "Lire ce site en français",
-      onclick: () => window.setLang(other) }, other.toUpperCase());
+    // Un drapeau par langue ; celui de la langue affichée est mis en avant.
+    const box = el("div", { class: "langs", role: "group", "aria-label": T("Langue") });
+    (window.LANGS || []).forEach(l => {
+      const cur = l.code === window.LANG;
+      const b = el("button", { type: "button", class: "flag-btn" + (cur ? " on" : ""), lang: l.code,
+        title: l.name, "aria-label": l.name, "aria-pressed": cur ? "true" : "false",
+        onclick: () => { if (!cur) window.setLang(l.code); } });
+      b.innerHTML = l.flag;
+      box.appendChild(b);
+    });
     const help = $("#helpBtn");
-    if (help) help.before(b);
+    if (help) help.before(box);
   }
 
   function init() {

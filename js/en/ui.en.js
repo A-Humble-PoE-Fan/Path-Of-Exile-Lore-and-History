@@ -3,6 +3,7 @@ window.EN_UI = {
   /* index.html */
   "Chroniques de Wraeclast": "Chronicles of Wraeclast",
   "Frise chronologique et carte du lore de <em>Path of Exile</em> 1 &amp; 2": "Timeline and map of the lore of <em>Path of Exile</em> 1 &amp; 2",
+  "Langue": "Language",
   "Frise": "Timeline",
   "Campagne": "Campaign",
   "Carte": "Map",
