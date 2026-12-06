@@ -729,6 +729,37 @@
     else if (h.startsWith("lieu=")) gotoPlace(h.split("=")[1]);
     else if (h.startsWith("note=")) gotoNote(h.slice(5));
     else if (h === "campagne") showView("campaign");
+    restoreReadingState();
+  }
+
+  /* ---------- Changement de langue : garder la place du lecteur ----------
+     La page est rechargée ; on retient l'onglet, la recherche, le lieu, le jeu de la campagne
+     et le premier élément visible (son identifiant ne dépend pas de la langue). */
+  window.saveReadingState = function () {
+    const act = document.querySelector(".tabs button[data-view].active");
+    const top = (document.getElementById("stickyTop") || {}).offsetHeight || 0;
+    let anchor = null, offset = 0;
+    for (const n of document.querySelectorAll(".view.active [id]")) {
+      const r = n.getBoundingClientRect();
+      if (r.height && r.bottom > top) { anchor = n.id; offset = r.top; break; }
+    }
+    return { view: act ? act.dataset.view : "timeline", q: state.q, place: state.selPlace, camp: campGame,
+             anchor, offset, y: window.scrollY };
+  };
+  function restoreReadingState() {
+    let s = null;
+    try { s = JSON.parse(sessionStorage.getItem("readingState") || "null"); sessionStorage.removeItem("readingState"); } catch (e) {}
+    if (!s) return;
+    if (s.q) { state.q = s.q; $("#q").value = s.q; render(); }
+    if (s.camp && s.camp !== campGame && CAMPAIGN.some(g => g.id === s.camp)) { campGame = s.camp; renderCampaign(); }
+    if (s.place && placeById[s.place]) selectPlace(s.place);
+    showView(s.view || "timeline");
+    const go = () => {
+      const n = s.anchor && document.getElementById(s.anchor);
+      if (n) window.scrollTo(0, window.scrollY + n.getBoundingClientRect().top - s.offset);
+      else window.scrollTo(0, s.y || 0);
+    };
+    go(); requestAnimationFrame(go);   // second passage une fois la mise en page stabilisée
   }
   init();
 })();

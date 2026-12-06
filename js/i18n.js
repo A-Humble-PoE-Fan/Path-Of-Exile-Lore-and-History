@@ -46,6 +46,8 @@
   window.Tf = (s, vars) => window.T(s).replace(/\{(\w+)\}/g, (x, k) => (vars && k in vars) ? vars[k] : x);
   window.setLang = function (l) {
     try { localStorage.setItem("lang", l); } catch (e) {}
+    // Mémorise où en est la lecture (voir app.js), pour la retrouver après le rechargement.
+    try { if (window.saveReadingState) sessionStorage.setItem("readingState", JSON.stringify(window.saveReadingState())); } catch (e) {}
     location.href = location.pathname + location.hash;
   };
 
