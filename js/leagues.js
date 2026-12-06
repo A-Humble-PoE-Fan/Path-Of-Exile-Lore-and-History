@@ -74,7 +74,7 @@ window.LEAGUE_EVENTS = [
     places: [], src: ["leagues"] }, L("Harbinger", "3.0.0", "4 août 2017")),
   Object.assign({ id: "lg_synthesis", era: "atlas", after: "shaper_elder", date: "Mémoires de l'Atlas", certainty: "relative", game: "poe1", cat: "atlas",
     title: "Synthesis : Cavas était Venarius",
-    text: "Cavas, un « esprit oublié », aide d'abord l'exilé à explorer des fragments de mémoires éparpillés dans le monde. Quand il retrouve ses souvenirs dans l'Atlas, il comprend qu'il est le Haut Templier Venarius, celui qui avait libéré l'Ancien, et devient un antagoniste. Zana reprend alors son rôle.",
+    text: "Cavas, un « esprit oublié » qui a perdu la mémoire, aide d'abord l'exilé à explorer des fragments de souvenirs éparpillés dans le monde. Quand il retrouve ses souvenirs dans l'Atlas, il comprend qu'il est le Haut Templier Venarius, celui qui avait libéré l'Ancien, et se retourne contre l'exilé. Zana reprend alors son rôle de guide.",
     places: ["atlas"], src: ["npcs", "leagues"] }, L("Synthesis", "3.6.0", "8 mars 2019")),
   Object.assign({ id: "lg_abyss", era: "leagues", date: "≈ 1600 IC · sortie 2017", certainty: "approx", game: "both", cat: "war",
     title: "Les Abysses s'ouvrent (Abyss, Allflame, Rise of the Abyssal)",
