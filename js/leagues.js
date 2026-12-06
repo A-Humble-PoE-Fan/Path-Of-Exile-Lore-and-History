@@ -200,21 +200,21 @@ window.LEAGUE_EVENTS = [
     places: [], src: ["exp", "leagues"] }, L("Covens", "3.30.0", "13 novembre 2026")),
 
   /* ---------- PoE2 : ligues d'accès anticipé ---------- */
-  Object.assign({ id: "lg_p2_hunt", era: "poe2", after: "interludes", date: "≈ 1620 IC · accès anticipé, 2025", certainty: "approx", game: "poe2", cat: "story",
-    title: "PoE2 – Dawn of the Hunt",
-    text: "Première extension de l'accès anticipé de PoE2, sortie le 4 avril 2025 avec la version 0.2.0.",
-    places: [], src: ["p2hunt"] }, L("Dawn of the Hunt", "0.2.0", "4 avril 2025")),
   Object.assign({ id: "lg_p2_third", era: "poe2", after: "interludes", date: "≈ 1620 IC · accès anticipé, 2025", certainty: "approx", game: "poe2", cat: "story",
     title: "PoE2 – The Third Edict & Rise of the Abyssal",
-    text: "Extension 0.3.0 : elle ajoute l'acte 4 (Ngamakanui), trois interludes temporaires à la place de la difficulté « cruelle », et la ligue Rise of the Abyssal (Liches abyssales, Kulemak).",
+    text: "Extension sortie en 2025 : elle ajoute l'acte 4 (Ngamakanui) et les interludes, ainsi que la ligue Rise of the Abyssal, où reviennent les Liches abyssales au service de Kulemak, le maître des Lightless.",
     places: ["ngamakanui"], src: ["p2acts", "interl"] }, L("Rise of the Abyssal", "0.3.0", "29 août 2025")),
+  Object.assign({ id: "lg_p2_hunt", era: "poe2", after: "interludes", date: "≈ 1620 IC · accès anticipé, 2025", certainty: "approx", game: "poe2", cat: "story",
+    title: "PoE2 – Dawn of the Hunt",
+    text: "Première extension de PoE2, sortie en avril 2025.",
+    places: [], src: ["p2hunt"] }, L("Dawn of the Hunt", "0.2.0", "4 avril 2025")),
   Object.assign({ id: "lg_p2_vaal", era: "poe2end", after: "new_cataclysm", date: "≈ 1620 IC · accès anticipé, 2025", certainty: "approx", game: "poe2", cat: "thaum",
     title: "PoE2 – Fate of the Vaal : le Temple d'Atziri",
-    text: "Ligue de l'extension The Last of the Druids (0.4.0). Des structures vaal permettent de rejoindre Lira Vaal, le temple labyrinthique d'Atziri, d'en remodeler les salles (comme avec Incursion dans PoE1) et d'affronter l'Architecte royal Xipocado, puis Atziri, la Reine rouge.",
+    text: "Ligue de l'extension The Last of the Druids (2025). Des structures vaal permettent de rejoindre Lira Vaal, le temple royal d'Atziri, la dernière reine des Vaal, d'en remodeler les salles et d'affronter l'Architecte royal Xipocado, puis Atziri elle-même, la « Reine rouge ».",
     places: ["utzaal"], src: ["fotv"] }, L("Fate of the Vaal", "0.4.0", "12 décembre 2025")),
   Object.assign({ id: "lg_p2_runes", era: "poe2end", after: "precursor_atlas", date: "≈ 1620 IC · accès anticipé, 2026", certainty: "approx", game: "poe2", cat: "civ",
     title: "PoE2 – Runes of Aldur",
-    text: "Ligue de l'extension Return of the Ancients (0.5.0). Farrow, le « Chercheur de runes », un forgeron venu d'Ezomyr, étudie les runes gravées sur des Vestiges (Remnants) qui contiennent du Verisium. Sous l'Arbre des Âmes d'Ogham, il trouve un tome kalguuran, « Les Runes d'Aldur », et soupçonne que les runes ne sont pas une invention ezomyte. Dans la fin de partie, la quête The Grand Expedition fait réassembler la Flamme Triskélion dans les ruines de Kingsmarch.",
+    text: "Ligue de l'extension Return of the Ancients (2026). Farrow, le « Chercheur de runes », un forgeron venu d'Ezomyr, étudie les runes gravées sur des Vestiges qui contiennent du Verisium. C'est lui qui trouve, sous l'Arbre des Âmes d'Ogham, le tome kalguuran « Les Runes d'Aldur » (voir l'expédition kalguurane). Dans la fin de partie, la quête The Grand Expedition fait réassembler la Flamme Triskélion dans les ruines de Kingsmarch.",
     places: ["ogham", "kingsmarch"], src: ["p2runes"] }, L("Runes of Aldur", "0.5.0", "29 mai 2026"))
 ];
 
