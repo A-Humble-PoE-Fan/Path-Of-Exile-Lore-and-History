@@ -11,7 +11,7 @@
    ===================================================================== */
 (function () {
   "use strict";
-  window.I18N_COMPLETE = false;
+  window.I18N_COMPLETE = true;
 
   let lang = "fr";
   try { lang = localStorage.getItem("lang") || "fr"; } catch (e) {}
