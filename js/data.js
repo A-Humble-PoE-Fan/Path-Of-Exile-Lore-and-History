@@ -518,7 +518,7 @@ const PLACES = [
   { id: "ezomyr", name: "Ezomyr", x: 108, y: 330, pos: "texte", game: "both",
     desc: "Patrie des Ezomytes, située à l'ouest du continent de Wraeclast. Ravagée autrefois par une peste. Rébellion des Fleurs sanglantes en 1333 IC (champs de Glarryn, emplacement exact inconnu)." },
   { id: "ogham", name: "Ogham", x: 235, y: 245, pos: "approx", game: "poe2",
-    desc: "Région ezomyte de l'acte 1 de PoE2, gouvernée par le comte Geonor. Les Catacombes perdues y gardent la trace des survivants kalguurans venus « plus au nord » par le miroir." },
+    desc: "Région ezomyte de l'acte 1 de PoE2, gouvernée par le comte Geonor. Au temps de l'Empire éternel, le comte Lachlann y combattait les Éternels. Les Catacombes perdues y gardent la trace des survivants kalguurans venus « plus au nord » par le miroir." },
   { id: "clearfell", name: "Clearfell", x: 262, y: 290, pos: "approx", game: "poe2",
     desc: "Campement de bûcherons où l'exilé de PoE2 commence son aventure." },
   { id: "oriath", name: "Oriath (Théopolis)", x: 850, y: 590, pos: "texte", game: "both",
@@ -630,7 +630,7 @@ const NOTES = [
   { type: "deduction", ev: ["aldur"], title: "Aldur n'a pas de date",
     text: "Aucun texte ne date le règne d'Aldur. On sait seulement qu'il précède l'expédition kalguurane, et c'est pour cela que la case est rangée juste avant elle." },
   { type: "deduction", ev: ["caspiro", "phrecia35"], steps: [["p1a2", "Les Ruines vaal"]], title: "L'« être sombre » et l'ombre des ruines vaal",
-    text: "Selon le wiki, l'« être sombre » qui démembre Caspiro et qu'Alano Phrecia scelle en 35 IC est « probablement » la ténèbre que l'exilé de PoE1 libère dans les ruines vaal (acte 2). Le wiki ne l'affirme pas avec certitude." },
+    text: "Selon le wiki, l'« être sombre » qui démembre Caspiro et qu'Alano Phrecia scelle en 35 IC est « probablement » la ténèbre que l'exilé de PoE1 libère dans les Ruines vaal (acte 2). Le wiki ne l'affirme pas avec certitude." },
   { type: "incoherence", ev: ["precursor_atlas"], title: "Tecrod est-il un Seigneur-Liche ?",
     text: "Le wiki de PoE2 range Tecrod, « l'Esclave haï », parmi les Seigneurs-Liches abyssaux. Le wiki de PoE1 dit que ce rattachement n'est pas confirmé. La frise ne tranche pas." }
 ];
