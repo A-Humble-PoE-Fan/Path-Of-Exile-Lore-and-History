@@ -11,7 +11,7 @@ window.LEAGUE_SOURCES = {
   exp:     { label: "PoE Wiki – pages d'extension « Path of Exile: … » (section Lore)", url: "https://www.poewiki.net/wiki/Path_of_Exile:_Mirage" },
   npcs:    { label: "PoE Wiki – pages des PNJ (Einhar, Alva, Niko, Jun, Cavas, Cassia, Tane, Oshabi, Trialmaster, Lycia, Kalandra, Ailith, Varashta, Arimor…)", url: "https://www.poewiki.net/wiki/Alva_Valai" },
   trarthus:{ label: "PoE Wiki – Trarthus", url: "https://www.poewiki.net/wiki/Trarthus" },
-  general: { label: "Connaissance générale (non revérifiée sur le wiki pendant cette compilation)", url: "https://www.poe2wiki.net/wiki/Path_of_Exile_2" }
+  p2hunt: { label: "PoE2 Wiki – Path of Exile 2: Dawn of the Hunt", url: "https://www.poe2wiki.net/wiki/Path_of_Exile_2:_Dawn_of_the_Hunt" }
 };
 
 /* Nouvelle ère pour les ligues « du présent » (rencontres de l'exilé). */
@@ -203,7 +203,7 @@ window.LEAGUE_EVENTS = [
   Object.assign({ id: "lg_p2_hunt", era: "poe2", after: "interludes", date: "≈ 1620 IC · accès anticipé, 2025", certainty: "approx", game: "poe2", cat: "story",
     title: "PoE2 – Dawn of the Hunt",
     text: "Première extension de l'accès anticipé de PoE2, sortie le 4 avril 2025 avec la version 0.2.0.",
-    places: [], src: ["general"] }, L("Dawn of the Hunt", "0.2.0", "4 avril 2025")),
+    places: [], src: ["p2hunt"] }, L("Dawn of the Hunt", "0.2.0", "4 avril 2025")),
   Object.assign({ id: "lg_p2_third", era: "poe2", after: "interludes", date: "≈ 1620 IC · accès anticipé, 2025", certainty: "approx", game: "poe2", cat: "story",
     title: "PoE2 – The Third Edict & Rise of the Abyssal",
     text: "Extension 0.3.0 : elle ajoute l'acte 4 (Ngamakanui), trois interludes temporaires à la place de la difficulté « cruelle », et la ligue Rise of the Abyssal (Liches abyssales, Kulemak).",

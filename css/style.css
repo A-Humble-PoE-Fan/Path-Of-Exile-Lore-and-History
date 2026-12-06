@@ -295,3 +295,8 @@ main{padding:0 24px 60px}
   .itin{padding-left:16px}
   .itin-step::before{left:-23px}
 }
+
+/* Pied de page */
+.site-foot{padding:14px 24px 22px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;text-align:center}
+.site-foot .inline-link{font-size:inherit}
+#mentions{scroll-margin-top:calc(var(--sticky-h,0px) + 10px)}

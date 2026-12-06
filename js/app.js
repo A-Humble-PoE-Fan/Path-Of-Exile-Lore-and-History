@@ -561,10 +561,22 @@
     box.append(el("h2", {}, "Sources consultées"),
       el("p", { class: "muted" }, "Le lore provient principalement du PoE Wiki communautaire (poewiki.net) et du PoE2 Wiki (poe2wiki.net), qui compilent eux-mêmes les dialogues, les textes d'ambiance et les objets du jeu. Les positions sur la carte sont schématiques : elles reposent sur les orientations données par les textes (« à l'ouest », « au sud-est »…), pas sur un relevé de la carte officielle."),
       el("ul", {}, Object.values(SOURCES).map(s => el("li", {}, el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.label)))),
-      el("h2", {}, "Licence et mentions"),
-      el("p", { class: "muted" }, "Site de fan non officiel, sans but commercial, sans lien avec Grinding Gear Games. Path of Exile et ses contenus (noms, textes, citations du jeu) appartiennent à Grinding Gear Games. Les informations proviennent des wikis communautaires poewiki.net et poe2wiki.net, publiés sous licence ",
+      el("h2", { id: "mentions" }, "Licence et mentions légales"),
+      el("h3", {}, "Site de fan non officiel"),
+      el("p", {}, "Site sans but commercial, sans lien avec Grinding Gear Games, qui ne l'a ni approuvé ni soutenu. Path of Exile, Path of Exile 2, leurs noms, personnages, textes et citations appartiennent à Grinding Gear Games. Les courtes citations du jeu sont reproduites à des fins d'information, avec leur source."),
+      el("h3", {}, "Licence"),
+      el("p", {}, "Les informations proviennent des wikis communautaires poewiki.net et poe2wiki.net, publiés sous licence ",
         el("a", { href: "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.fr", target: "_blank", rel: "noopener" }, "CC BY-NC-SA 3.0"),
-        " ; les textes de ce site, qui en sont adaptés, sont partagés dans les mêmes conditions."));
+        " (attribution, pas d'utilisation commerciale, partage dans les mêmes conditions). Les textes, les données et le code de ce site, qui en sont adaptés, sont publiés sous la même licence. Polices Cinzel et EB Garamond : SIL Open Font License, via Google Fonts."),
+      el("h3", {}, "Réalisé avec une intelligence artificielle"),
+      el("p", {}, "Ce site a été réalisé avec l'aide de l'IA Claude (Anthropic) : lecture des wikis, rédaction des textes en français et code. La direction du projet, les choix et la relecture sont humains. Les textes ont été vérifiés dans les pages des wikis, mais des erreurs restent possibles ; les déductions et les contradictions sont signalées dans l'onglet Notes. La démarche complète est décrite dans le fichier DEMARCHE.md du dépôt."),
+      el("h3", {}, "Mentions légales"),
+      el("ul", {},
+        el("li", {}, "Éditeur : un particulier, à titre non professionnel ; son identité a été communiquée à l'hébergeur (article 6-III-2 de la loi pour la confiance dans l'économie numérique)."),
+        el("li", {}, "Hébergeur : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis."),
+        el("li", {}, "Contact : onglet « Issues » du dépôt GitHub du site.")),
+      el("h3", {}, "Données personnelles"),
+      el("p", {}, "Le site ne collecte aucune donnée personnelle : pas de compte, pas de formulaire, pas de cookie, pas de statistiques. Il garde seulement dans votre navigateur le fait que vous avez fermé le panneau d'accueil. Comme pour tout site, l'hébergeur (GitHub) et Google Fonts reçoivent l'adresse IP des visiteurs pour servir les fichiers."));
   }
 
   /* ---------- Fenêtre contextuelle (glossaire) ---------- */
@@ -681,6 +693,10 @@
     renderCampaign();
     render();
     document.querySelectorAll(".tabs button[data-view]").forEach(b => b.onclick = () => showView(b.dataset.view));
+    const foot = el("footer", { class: "site-foot" },
+      "Site de fan non officiel et non commercial · réalisé avec l'aide de l'IA Claude · ",
+      el("button", { type: "button", class: "inline-link", onclick: () => { showView("sources"); requestAnimationFrame(() => { const m = document.getElementById("mentions"); if (m) m.scrollIntoView({ block: "start" }); }); } }, "Licence et mentions légales"));
+    document.querySelector("main").after(foot);
     const h = decodeURIComponent(location.hash.slice(1));
     if (h.startsWith("evenement=")) gotoEvent(h.split("=")[1]);
     else if (h.startsWith("lieu=")) gotoPlace(h.split("=")[1]);
