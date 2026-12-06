@@ -156,7 +156,7 @@ window.LEAGUE_EVENTS = [
     places: [], src: ["leagues", "hist", "exp", "items1"] }, L("Heist", "3.12.0", "18 septembre 2020")),
   Object.assign({ id: "lg_ritual", era: "leagues", date: "≈ 1600 IC · sortie 2021", certainty: "approx", game: "poe1", cat: "gods",
     title: "Ritual & Echoes of the Atlas",
-    text: "Des autels rituels enferment l'exilé dans un cercle de combat contre des vagues d'ennemis, en échange de « Tribut ». La même extension introduit la Maven et son Envoyé. Affliction (3.23) prolonge ensuite le fil narratif de Ritual et son lien avec les Azmeri.",
+    text: "Des autels rituels, dédiés au Roi des Brumes, enferment l'exilé dans un cercle de combat contre des vagues d'ennemis, en échange de « Tribut ». La même extension introduit la Maven et son Envoyé. Affliction (3.23) prolonge ensuite le fil narratif de Ritual et son lien avec les Azmeri.",
     places: [], src: ["leagues", "exp"] }, L("Ritual", "3.13.0", "15 janvier 2021")),
   Object.assign({ id: "lg_ultimatum", era: "leagues", date: "≈ 1600 IC · sortie 2021", certainty: "approx", game: "poe1", cat: "gods",
     title: "Ultimatum : le Maître des épreuves et le Chaos",
