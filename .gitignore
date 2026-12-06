@@ -1,0 +1,7 @@
+# Liste blanche : seul le site est publié.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/css/
+!/js/

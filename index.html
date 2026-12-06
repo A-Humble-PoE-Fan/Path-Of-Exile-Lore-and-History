@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chroniques de Wraeclast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=34">
+</head>
+<body>
+<div class="sticky-top" id="stickyTop">
+<header class="top">
+  <div class="brand">
+    <h1>Chroniques de Wraeclast</h1>
+    <p>Frise chronologique et carte du lore de <em>Path of Exile</em> 1 &amp; 2</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-view="timeline" class="active">Frise</button>
+    <button role="tab" data-view="campaign">Campagne</button>
+    <button role="tab" data-view="map">Carte</button>
+    <button role="tab" data-view="people">Personnages</button>
+    <button role="tab" data-view="notes">Notes &amp; incohérences</button>
+    <button role="tab" data-view="sources">Sources</button>
+    <button type="button" id="helpBtn" class="help-btn" title="Afficher l'aide de départ">?</button>
+  </nav>
+</header>
+
+<section class="filters" id="filters">
+  <input type="search" id="q" placeholder="Rechercher (Atziri, Sarn, Kitava…)" aria-label="Rechercher">
+  <div class="chips" id="gameChips"></div>
+  <div class="chips" id="catChips"></div>
+  <span class="count" id="count"></span>
+</section>
+</div>
+
+<main>
+  <section id="view-timeline" class="view active">
+    <div class="welcome" id="welcome" hidden></div>
+    <div class="era-nav" id="eraNav"></div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section id="view-campaign" class="view">
+    <div class="camp-games" id="campGames"></div>
+    <div class="camp-nav" id="campNav"></div>
+    <div id="campaign" class="campaign"></div>
+  </section>
+
+  <section id="view-map" class="view">
+    <div class="map-wrap">
+      <div class="map-stage" id="mapStage">
+        <svg id="map" viewBox="0 0 1000 700" aria-label="Carte schématique de Wraeclast"></svg>
+        <div class="map-controls">
+          <button id="zoomIn" title="Zoomer">+</button>
+          <button id="zoomOut" title="Dézoomer">−</button>
+          <button id="zoomReset" title="Recentrer">⟲</button>
+        </div>
+        <div class="map-legend">
+          <span><i class="dot texte"></i>Position appuyée par un texte</span>
+          <span><i class="dot approx"></i>Position estimée</span>
+          <span class="muted">Carte schématique, pas un relevé exact</span>
+        </div>
+      </div>
+      <aside class="map-panel" id="mapPanel">
+        <h2>Lieux</h2>
+        <p class="muted">Cliquez sur un lieu pour voir son histoire. Les événements filtrés en haut de page restent filtrés ici.</p>
+        <div id="placeDetail"></div>
+        <h3>Lieux hors carte</h3>
+        <ul id="offmapList" class="offmap"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-people" class="view">
+    <div id="people" class="people"></div>
+  </section>
+
+  <section id="view-notes" class="view">
+    <div id="notes" class="notes"></div>
+  </section>
+
+  <section id="view-sources" class="view">
+    <div id="sources" class="sources"></div>
+  </section>
+</main>
+
+
+<script src="js/data.js?v=34"></script>
+<script src="js/leagues.js?v=34"></script>
+<script src="js/glossary.js?v=34"></script>
+<script src="js/campaign.js?v=34"></script>
+<script src="js/app.js?v=34"></script>
+</body>
+</html>
