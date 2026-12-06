@@ -76,12 +76,6 @@ window.LEAGUE_EVENTS = [
     title: "Synthesis : Cavas était Venarius",
     text: "Cavas, un « esprit oublié », aide d'abord l'exilé à explorer des fragments de mémoires éparpillés dans le monde. Quand il retrouve ses souvenirs dans l'Atlas, il comprend qu'il est le Haut Templier Venarius, celui qui avait libéré l'Ancien, et devient un antagoniste. Zana reprend alors son rôle.",
     places: ["atlas"], src: ["npcs", "leagues"] }, L("Synthesis", "3.6.0", "8 mars 2019")),
-  Object.assign({ id: "lg_mercenaries", era: "eternal", after: "trarthus", date: "Présent (Trarthus révélée)", certainty: "relative", game: "poe1", cat: "civ",
-    title: "Mercenaries : Trarthus sort de l'ombre",
-    text: "On savait très peu de choses de Trarthus avant cette ligue. C'est une terre d'égorgeurs et de tueurs, au sud-ouest du continent et à l'ouest de l'archipel karui, dont la capitale est Korathin. Ses mercenaires rejoignent l'exilé, et ils intègrent le jeu de base avec Curse of the Allflame.",
-    places: ["trarthus"], src: ["trarthus", "leagues", "exp"] }, L("Mercenaries", "3.26.0", "13 juin 2025")),
-
-  /* ---------- Ère « Les ligues » (présent de l'exilé) ---------- */
   Object.assign({ id: "lg_harbinger", era: "leagues", date: "≈ 1600 IC · sortie 2017", certainty: "approx", game: "poe1", cat: "atlas",
     title: "Harbinger : les Hérauts",
     text: "Ligue sortie avec The Fall of Oriath (3.0). Les Hérauts sont des entités d'outre-monde invulnérables, qu'on ne peut vaincre qu'en tuant leurs serviteurs, et qui laissent des éclats de monnaies inconnues sur Wraeclast. Ils ont été retirés du jeu en 3.28.0.",
@@ -182,6 +176,12 @@ window.LEAGUE_EVENTS = [
     title: "Événement Legacy of Phrecia",
     text: "Cet événement de 2025 remplace les ascendances par des classes « farfelues » restées à l'état d'idées et l'arbre de l'Atlas par des idoles. Son nom évoque l'empereur Alano Phrecia, mais il n'apporte pas de lore narratif.",
     places: [], src: ["leagues"] }, L("Legacy of Phrecia (événement)", "3.25", "20 février 2025")),
+  Object.assign({ id: "lg_mercenaries", era: "leagues", date: "≈ 1600 IC · sortie 2025", certainty: "approx", game: "poe1", cat: "civ",
+    title: "Mercenaries : Trarthus sort de l'ombre",
+    text: "Trarthus, terre « d'égorgeurs et de tueurs » coupée de l'Empire depuis le IXe siècle IC, sort de l'ombre : des mercenaires trarthans proposent leurs services à l'exilé. On ne savait presque rien de Trarthus avant cette ligue.",
+    places: ["trarthus"], src: ["trarthus", "leagues", "exp"] }, L("Mercenaries", "3.26.0", "13 juin 2025")),
+
+  /* ---------- Ère « Les ligues » (présent de l'exilé) ---------- */
   Object.assign({ id: "lg_mirage_saresh", era: "leagues", date: "≈ 1600 IC · sortie 2026", certainty: "approx", game: "poe1", cat: "war",
     title: "Saresh revient : les Afarud et les djinns (Mirage)",
     text: "Saresh, le nécromancien dont Orbala avait dispersé les tempêtes avec le Cor du Vastiri, réapparaît sous le nom de « Saresh de la Noirceur pleurante ». Les Afarud, une secte de parias faridun, capturent des djinns pour qu'il siphonne leur pouvoir et libère Zarokh de sa prison temporelle. L'exilé aide Varashta, la Sekhema de l'Hiver, à libérer les djinns dans le monde réel et dans le Plan astral.",
