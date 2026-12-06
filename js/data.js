@@ -553,6 +553,8 @@ const PLACES = [
 
 /* Notes de l'auteur : déductions et incohérences relevées */
 const NOTES = [
+  { type: "deduction", ev: ["twilight_order", "sirus"], title: "Oriath « abandonnée depuis vingt ans » : l'évacuation après Sirus",
+    text: "PoE2 dit seulement que le monde croit Oriath abandonnée depuis vingt ans. Dans PoE1, Kirac raconte que l'attaque de Sirus a provoqué la plus grande évacuation de l'histoire d'Oriath, et Helena la situe un an après la mort de Kitava, soit une vingtaine d'années avant PoE2. Relier les deux est une déduction : aucune source de PoE2 consultée ne nomme Sirus." },
   { type: "incoherence", ev: ["cataclysm", "rapture"], title: "Date du Cataclysme : 1336 ou ≈ 1339 IC ?",
     text: "Le wiki actuel fait régner Voll de 1334 à 1339 IC et situe le Cataclysme « vers 1339 IC ». D'anciennes compilations et d'autres sources le placent en 1336 IC, l'année où Malachai achève le Dispositif d'Extase et l'installe à Highgate (dès le lendemain). Rien ne précise le délai entre l'installation du dispositif et le Cataclysme. La frise retient ≈ 1339 et signale l'autre date." },
   { type: "incoherence", ev: ["daresso", "rapture"], title: "Daresso : le calendrier ne colle pas",

@@ -573,6 +573,8 @@ Object.entries({
 
 /* ---------- Notes: deductions and inconsistencies (key = FRENCH title in NOTES / LEAGUE_NOTES) ---------- */
 EN.notes = Object.assign(EN.notes || {}, {
+  "Oriath « abandonnée depuis vingt ans » : l'évacuation après Sirus": { title: "Oriath ‘abandoned for twenty years’: the evacuation after Sirus",
+    text: "PoE2 only says that the world believes Oriath abandoned for twenty years. In PoE1, Kirac recounts that Sirus' attack caused the greatest evacuation in Oriath's history, and Helena places it a year after Kitava's death, some twenty years before PoE2. Linking the two is a deduction: no PoE2 source consulted names Sirus." },
   "Date du Cataclysme : 1336 ou ≈ 1339 IC ?": { title: "Date of the Cataclysm: 1336 or ≈ 1339 IC?",
     text: "The current wiki has Voll reigning from 1334 to 1339 IC and places the Cataclysm around 1339 IC. Older compilations and other sources put it in 1336 IC, the year Malachai completes the Rapture Device and installs it at Highgate (the very next day). Nothing specifies how long passed between the installation of the device and the Cataclysm. The timeline keeps ≈ 1339 and flags the other date." },
   "Daresso : le calendrier ne colle pas": { title: "Daresso: the dates do not fit",
