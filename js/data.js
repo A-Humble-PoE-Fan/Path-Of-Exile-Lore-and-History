@@ -258,7 +258,7 @@ const EVENTS = [
     places: ["phrecia"], src: ["hist"] },
   { id: "ribbons", era: "eternal", date: "≈ 334 IC", year: 334, certainty: "approx", game: "poe1", cat: "war",
     title: "La Nuit des Mille Rubans",
-    text: "Scandalisés par l'inceste et le cannibalisme de l'empereur Romira (qui fit manger à l'impératrice ses deux fils), les habitants incendient Sarn et déposent l'empereur. Une fois la ville rebâtie, la famille impériale fête cette nuit chaque année, le même jour. La tradition dure environ mille ans : c'est pendant cette fête, en 1334 IC, que l'empereur Chitus sera assassiné.",
+    text: "Scandalisés par l'inceste et le cannibalisme de l'empereur Romira (qui fit manger à l'impératrice ses deux fils), les habitants incendient Sarn et déposent l'empereur. Une fois la ville rebâtie, la famille impériale fête cette nuit chaque année, le même jour. Environ mille ans plus tard, on la célèbre toujours : c'est pendant cette fête, en 1334 IC, que l'empereur Chitus sera assassiné. Les sources ne disent pas si la tradition a continué ensuite.",
     places: ["sarn"], src: ["hist"] },
   { id: "trarthus", era: "eternal", date: "870 – 892 IC", year: 870, certainty: "date", game: "poe1", cat: "war",
     title: "Tyndarus Phrecius perd Trarthus",
