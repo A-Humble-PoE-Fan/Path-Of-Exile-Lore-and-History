@@ -703,8 +703,9 @@
       b.innerHTML = l.flag;
       box.appendChild(b);
     });
-    const help = $("#helpBtn");
-    if (help) help.before(box);
+    // Coin supérieur droit de l'en-tête, hors du flux : les drapeaux ne bougent pas quand la langue change.
+    const top = $("header.top");
+    if (top) top.appendChild(box);
   }
 
   function init() {
