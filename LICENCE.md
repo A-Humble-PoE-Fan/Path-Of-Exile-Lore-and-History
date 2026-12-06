@@ -42,5 +42,5 @@ Les textes ont été vérifiés dans les pages des wikis, mais **des erreurs res
 ## Données personnelles
 
 - Le site **ne collecte aucune donnée personnelle** : pas de compte, pas de formulaire, pas de cookie, pas de statistiques de visite.
-- Il garde seulement, **dans votre navigateur**, le fait que vous avez fermé le panneau d'accueil (`localStorage`). Cette information n'est envoyée nulle part.
+- Il garde seulement, **dans votre navigateur**, le fait que vous avez fermé le panneau d'accueil et la langue choisie (`localStorage`). Cette information n'est envoyée nulle part.
 - Comme tout site web, l'hébergeur (GitHub) et le fournisseur des polices (Google Fonts) reçoivent l'adresse IP des visiteurs pour servir les fichiers. Voir leurs politiques de confidentialité : [GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement), [Google](https://policies.google.com/privacy?hl=fr).

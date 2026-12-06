@@ -1,6 +1,7 @@
 /* Chroniques de Wraeclast – logique de l'interface (vanilla JS, aucune dépendance) */
 (function () {
   "use strict";
+  const T = window.T || (x => x), Tf = window.Tf || ((x, v) => x.replace(/\{(\w+)\}/g, (m, k) => v[k]));
 
   /* ---------- Fusion des données ---------- */
   const LEAGUE_EVENTS = window.LEAGUE_EVENTS || [];
@@ -41,11 +42,11 @@
     g.terms.forEach(t => addTerm(t, "g:" + g.id));
   });
   PEOPLE.forEach((p, i) => {
-    GL["p:" + i] = { kind: "Personnage", title: p.name, sub: p.role + (p.league ? " · ligue " + p.league : ""), text: p.desc, events: p.events || [] };
+    GL["p:" + i] = { kind: T("Personnage"), title: p.name, sub: p.role + (p.league ? T(" · ligue ") + p.league : ""), text: p.desc, events: p.events || [] };
     ((window.PERSON_TERMS || {})[p.name] || []).forEach(t => addTerm(t, "p:" + i));
   });
   allPlaces.forEach(p => {
-    GL["l:" + p.id] = { kind: "Lieu", title: p.name, text: p.desc, place: p.id, events: allEvents.filter(e => (e.places || []).includes(p.id)).map(e => e.id) };
+    GL["l:" + p.id] = { kind: T("Lieu"), title: p.name, text: p.desc, place: p.id, events: allEvents.filter(e => (e.places || []).includes(p.id)).map(e => e.id) };
     ((window.PLACE_TERMS || {})[p.id] || []).forEach(t => addTerm(t, "l:" + p.id));
   });
   const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -53,7 +54,7 @@
 
   /* Transforme un texte en nœuds, avec la 1re occurrence de chaque terme cliquable. */
   /* Espaces insécables (typographie française) : « … », : ; ? ! ne se retrouvent plus seuls en début de ligne. */
-  const nbsp = t => typeof t === "string" ? t.replace(/« /g, "« ").replace(/ ([»:;?!])/g, " $1") : t;
+  const nbsp = t => typeof t === "string" && window.LANG !== "en" ? t.replace(/« /g, "« ").replace(/ ([»:;?!])/g, " $1") : t;
   function linkify(text, self) {
     text = nbsp(text);
     if (!termRe || !text) return [text];
@@ -115,11 +116,11 @@
       c.onclick = () => { toggle(state.games, k, c); render(); };
       g.append(c);
     });
-    const LG = { all: "Ligues : incluses", hide: "Ligues : masquées", only: "Ligues seulement" };
-    const lg = el("button", { class: "chip on", id: "leagueChip", style: "--c:#e0a04f", title: "Cliquer pour passer de « incluses » à « masquées » puis « seulement »" }, el("i"), LG.all);
+    const LG = { all: T("Ligues : incluses"), hide: T("Ligues : masquées"), only: T("Ligues seulement") };
+    const lg = el("button", { class: "chip on", id: "leagueChip", style: "--c:#e0a04f", title: T("Cliquer pour passer de « incluses » à « masquées » puis « seulement »") }, el("i"), LG.all);
     lg.onclick = () => { state.leagues = { all: "hide", hide: "only", only: "all" }[state.leagues]; setLeagueChip(); render(); };
     g.append(lg);
-    const fb = el("button", { class: "filters-toggle", type: "button", "aria-expanded": "false" }, "Filtres ▾");
+    const fb = el("button", { class: "filters-toggle", type: "button", "aria-expanded": "false" }, T("Filtres") + " ▾");
     fb.onclick = () => { const o = $("#filters").classList.toggle("open"); fb.setAttribute("aria-expanded", o); updFilterBtn(); };
     $("#filters").insertBefore(fb, $("#gameChips"));
     const cc = $("#catChips");
@@ -136,11 +137,11 @@
     const fb = document.querySelector(".filters-toggle"); if (!fb) return;
     const n = (Object.keys(GAMES).length - state.games.size) + (Object.keys(CATEGORIES).length - state.cats.size) + (state.leagues !== "all" ? 1 : 0);
     const o = $("#filters").classList.contains("open");
-    fb.textContent = "Filtres" + (n ? " (" + n + " actif" + (n > 1 ? "s" : "") + ")" : "") + (o ? " ▴" : " ▾");
+    fb.textContent = T("Filtres") + (n ? " (" + Tf(n > 1 ? "{n} actifs" : "{n} actif", { n }) + ")" : "") + (o ? " ▴" : " ▾");
   }
   function setLeagueChip() {
     const lg = $("#leagueChip"); if (!lg) return;
-    lg.lastChild.textContent = { all: "Ligues : incluses", hide: "Ligues : masquées", only: "Ligues seulement" }[state.leagues];
+    lg.lastChild.textContent = T({ all: "Ligues : incluses", hide: "Ligues : masquées", only: "Ligues seulement" }[state.leagues]);
     lg.classList.toggle("on", state.leagues !== "hide");
   }
   function toggle(set, k, btn) {
@@ -154,7 +155,7 @@
   const ALL_NOTES = (() => {
     const out = NOTES.concat(LEAGUE_NOTES).map(n => Object.assign({}, n));
     (window.CAMPAIGN || []).forEach(g => g.acts.forEach(a => (a.notes || []).forEach(n => out.push(Object.assign({}, n, { act: a, gameId: g.id })))));
-    out.forEach(n => { n.id = "note-" + noteSlug((n.act ? n.act.id + "-" : "") + (n.title || n.text.slice(0, 40))); });
+    out.forEach(n => { n.id = "note-" + noteSlug((n.act ? n.act.id + "-" : "") + (n._slug || n.title || n.text.slice(0, 40))); });
     return out;
   })();
   const notesByEvent = {}, notesByStep = {};
@@ -164,13 +165,13 @@
     if (n.act && n.step) pushTo(notesByStep, n.act.id + "|" + n.step, n);
     (n.steps || []).forEach(([act, w]) => pushTo(notesByStep, act + "|" + w, n));
   });
-  const noteKind = n => n.type === "incoherence" ? "Incohérence" : "Déduction";
+  const noteKind = n => T(n.type === "incoherence" ? "Incohérence" : "Déduction");
   function noteIcons(list) {
     if (!list || !list.length) return null;
     return el("span", { class: "note-icons" }, list.map(n => el("button", {
       class: "note-ico " + n.type, type: "button",
-      title: noteKind(n) + " : " + n.title + " (voir l'onglet Notes)",
-      "aria-label": noteKind(n) + " : " + n.title,
+      title: noteKind(n) + T(" : ") + n.title + T(" (voir l'onglet Notes)"),
+      "aria-label": noteKind(n) + T(" : ") + n.title,
       onclick: e => { e.stopPropagation(); gotoNote(n.id); }
     }, n.type === "incoherence" ? "!" : "?")));
   }
@@ -187,25 +188,25 @@
     const meta = el("div", { class: "meta" },
       el("span", { class: "tag g-" + ev.game }, GAMES[ev.game]),
       el("span", { class: "tag", style: `color:${cat.color}` }, cat.label),
-      ev.leagueName ? el("span", { class: "tag league", title: ev.leagueInfo || "" }, "Ligue : " + ev.leagueName) : null,
+      ev.leagueName ? el("span", { class: "tag league", title: ev.leagueInfo || "" }, T("Ligue : ") + ev.leagueName) : null,
       el("button", { class: "tag cert cert-" + ev.certainty, type: "button", "aria-haspopup": "dialog", onclick: e => openPop("cert:" + ev.certainty, e.currentTarget) }, certLabel(ev.certainty), " ⓘ"),
       (ev.places || []).filter(p => placeById[p]).map(p => el("button", { class: "place-link", onclick: () => gotoPlace(p) }, "⌖ " + placeById[p].name))
     );
-    const src = el("div", { class: "src" }, "Sources : ",
+    const src = el("div", { class: "src" }, T("Sources : "),
       (ev.src || []).map((s, i) => [i ? " · " : "", SOURCES[s] ? el("a", { href: SOURCES[s].url, target: "_blank", rel: "noopener" }, SOURCES[s].label) : s]));
     // bandeau « suite directe de… »
     const prevs = asList(ev.follows).filter(id => eventById[id]);
     const prevBox = prevs.length ? el("div", { class: "chain chain-prev" },
       el("span", { class: "chain-ico" }, "⤷"),
-      el("span", {}, prevs.length === 1 && prevs[0] === prevId ? "Suite directe de la case précédente : " : "Suite directe de : ",
-        prevs.map((id, i) => [i ? " et " : "", el("button", { class: "chain-link", type: "button", onclick: () => gotoEvent(id) }, "« " + eventById[id].title + " »")]))) : null;
+      el("span", {}, T(prevs.length === 1 && prevs[0] === prevId ? "Suite directe de la case précédente : " : "Suite directe de : "),
+        prevs.map((id, i) => [i ? T(" et ") : "", el("button", { class: "chain-link", type: "button", onclick: () => gotoEvent(id) }, T("« ") + eventById[id].title + T(" »"))]))) : null;
     const nexts = (followersOf[ev.id] || []).filter(id => eventById[id]);
     const nextBox = nexts.length ? el("div", { class: "chain chain-next" },
-      el("span", {}, nexts.length === 1 && nexts[0] === nextId ? "La suite dans la case suivante : " : "La suite : ",
-        nexts.map((id, i) => [i ? " · " : "", el("button", { class: "chain-link", type: "button", onclick: () => gotoEvent(id) }, "« " + eventById[id].title + " »")])),
+      el("span", {}, T(nexts.length === 1 && nexts[0] === nextId ? "La suite dans la case suivante : " : "La suite : "),
+        nexts.map((id, i) => [i ? " · " : "", el("button", { class: "chain-link", type: "button", onclick: () => gotoEvent(id) }, T("« ") + eventById[id].title + T(" »"))])),
       el("span", { class: "chain-ico" }, "⤵")) : null;
     const leagueNote = ev.leagueName && HISTORIC_ERAS.has(ev.era)
-      ? el("div", { class: "league-note" }, "Contenu de ligue : il se joue au présent de l'exilé, mais il est placé ici parce qu'il concerne cette époque.") : null;
+      ? el("div", { class: "league-note" }, T("Contenu de ligue : il se joue au présent de l'exilé, mais il est placé ici parce qu'il concerne cette époque.")) : null;
     return el("article", { class: `ev ${side}` + (prevs.includes(prevId) ? " chained" : "") + (ev.leagueName ? " is-league" : ""), id: "ev-" + ev.id, style: `--cat:${cat.color}` },
       prevBox,
       el("div", { class: "date" }, ev.date),
@@ -219,21 +220,21 @@
     const p = el("p", {}, linkify(text));
     if (text.length <= 650) return p;
     p.classList.add("clamp");
-    const b = el("button", { class: "more", type: "button", "aria-expanded": "false" }, "Lire la suite ▾");
-    b.onclick = () => { const o = p.classList.toggle("clamp"); b.setAttribute("aria-expanded", !o); b.textContent = o ? "Lire la suite ▾" : "Réduire ▴"; };
+    const b = el("button", { class: "more", type: "button", "aria-expanded": "false" }, T("Lire la suite") + " ▾");
+    b.onclick = () => { const o = p.classList.toggle("clamp"); b.setAttribute("aria-expanded", !o); b.textContent = o ? T("Lire la suite") + " ▾" : T("Réduire") + " ▴"; };
     return [p, b];
   }
-  const certLabel = c => ({ date: "Date du jeu", approx: "Date approx.", relative: "Non daté" }[c] || c);
-  const certTitle = c => ({ date: "Date explicitement donnée par une source du jeu", approx: "Date approximative ou déduite d'un intervalle donné par les sources", relative: "Non daté : seule la position relative est connue" }[c] || "");
+  const certLabel = c => T({ date: "Date du jeu", approx: "Date approx.", relative: "Non daté" }[c] || c);
+  const certTitle = c => T({ date: "Date explicitement donnée par une source du jeu", approx: "Date approximative ou déduite d'un intervalle donné par les sources", relative: "Non daté : seule la position relative est connue" }[c] || "");
 
   /* ---------- Saut d'époque en époque (dans la barre fixe) ---------- */
   let eraList = [];
   const ej = {};
   function buildEraJump() {
     ej.box = el("div", { class: "era-jump" });
-    ej.prev = el("button", { class: "ej-arrow", type: "button", title: "Époque précédente", "aria-label": "Époque précédente", onclick: () => jumpEra(-1) }, "‹");
-    ej.cur = el("button", { class: "ej-cur", type: "button", "aria-haspopup": "true", "aria-expanded": "false", title: "Aller à une époque" }, "Époques ▾");
-    ej.next = el("button", { class: "ej-arrow", type: "button", title: "Époque suivante", "aria-label": "Époque suivante", onclick: () => jumpEra(1) }, "›");
+    ej.prev = el("button", { class: "ej-arrow", type: "button", title: T("Époque précédente"), "aria-label": T("Époque précédente"), onclick: () => jumpEra(-1) }, "‹");
+    ej.cur = el("button", { class: "ej-cur", type: "button", "aria-haspopup": "true", "aria-expanded": "false", title: T("Aller à une époque") }, T("Époques") + " ▾");
+    ej.next = el("button", { class: "ej-arrow", type: "button", title: T("Époque suivante"), "aria-label": T("Époque suivante"), onclick: () => jumpEra(1) }, "›");
     ej.menu = el("div", { class: "ej-menu", hidden: "" });
     const closeMenu = () => { ej.menu.hidden = true; ej.cur.setAttribute("aria-expanded", "false"); };
     ej.cur.onclick = e => { e.stopPropagation(); ej.menu.hidden = !ej.menu.hidden; ej.cur.setAttribute("aria-expanded", String(!ej.menu.hidden)); };
@@ -272,7 +273,7 @@
   function updEraJump() {
     if (!ej.cur) return;
     const i = currentEraIndex();
-    ej.cur.textContent = (i >= 0 ? eraList[i].name : "Époques") + " ▾";
+    ej.cur.textContent = (i >= 0 ? eraList[i].name : T("Époques")) + " ▾";
     ej.prev.disabled = i <= 0;
     ej.next.disabled = i >= eraList.length - 1;
     ej.menu.querySelectorAll("button").forEach(b => b.classList.toggle("active", +b.dataset.i === i));
@@ -294,7 +295,7 @@
       tl.append(el("section", { class: "era", id: "era-" + era.id, style: "scroll-margin-top:120px" },
         el("h2", {}, era.name), el("div", { class: "range" }, era.range), el("p", { class: "edesc" }, linkify(era.desc))), body);
     });
-    if (!list.length) tl.append(el("p", { class: "empty" }, "Aucun événement ne correspond aux filtres."));
+    if (!list.length) tl.append(el("p", { class: "empty" }, T("Aucun événement ne correspond aux filtres.")));
     fillEraMenu();
   }
 
@@ -373,8 +374,8 @@
     const mt = [[520,190],[548,178],[575,190],[600,176],[628,198],[655,214],[540,226],[600,232],[668,240],[690,226],[512,240]];
     mt.forEach(([x, y]) => g.append(s("path", { d: `M${x - 11},${y + 8} L${x},${y - 9} L${x + 11},${y + 8} M${x - 3},${y - 3} L${x + 2},${y + 1}`, class: "mtn" })));
     // libellés de régions
-    [["WRAECLAST", 460, 150, 22], ["EZOMYR", 108, 250, 13], ["MONTS AZMERIENS", 585, 160, 12], ["VASTIRI", 790, 300, 15],
-     ["JUNGLES VAAL", 585, 492, 11], ["TRARTHUS", 255, 600, 11], ["ORIATH", 845, 620, 12], ["NGAMAKANUI", 535, 690, 13]]
+    [["WRAECLAST", 460, 150, 22], ["EZOMYR", 108, 250, 13], [T("MONTS AZMERIENS"), 585, 160, 12], ["VASTIRI", 790, 300, 15],
+     [T("JUNGLES VAAL"), 585, 492, 11], ["TRARTHUS", 255, 600, 11], ["ORIATH", 845, 620, 12], ["NGAMAKANUI", 535, 690, 13]]
       .forEach(([t, x, y, fs]) => g.append(s("text", { x, y, class: "region-label", "font-size": fs }, t)));
     // flèche Middengard
     g.append(s("path", { d: "M905 175 L985 175 M972 166 L985 175 L972 184", stroke: "#c9a45c", "stroke-width": 1.5, fill: "none", opacity: .7 }));
@@ -390,7 +391,7 @@
       m.append(s("circle", { r: 16, class: "halo" }), s("circle", { r: 6, class: "core" }));
       const lx = p.lx != null ? p.lx : 10, ly = p.ly != null ? p.ly : 4;
       m.append(s("text", { x: lx, y: ly, "text-anchor": lx < 0 ? "end" : "start" }, p.name));
-      m.append(s("title", {}, p.name + (p.pos === "texte" ? " — position appuyée par une source" : " — position estimée")));
+      m.append(s("title", {}, p.name + T(p.pos === "texte" ? " — position appuyée par une source" : " — position estimée")));
       m.addEventListener("click", e => { e.stopPropagation(); selectPlace(p.id); });
       markers.append(m);
     });
@@ -452,10 +453,10 @@
     });
     box.append(el("div", { class: "pd" },
       el("h2", {}, p.name),
-      el("div", { class: "pos" }, p.offmap ? "Lieu sans position géographique" : (p.pos === "texte" ? "Position appuyée par une source textuelle" : "Position estimée (aucune source précise)"), " · ", GAMES[p.game] || ""),
+      el("div", { class: "pos" }, T(p.offmap ? "Lieu sans position géographique" : (p.pos === "texte" ? "Position appuyée par une source textuelle" : "Position estimée (aucune source précise)")), " · ", GAMES[p.game] || ""),
       el("p", {}, linkify(p.desc, "l:" + p.id)),
-      el("h3", {}, `Événements (${evs.length})`),
-      evs.length ? ul : el("p", { class: "muted" }, "Aucun événement visible avec les filtres actuels.")));
+      el("h3", {}, Tf("Événements ({n})", { n: evs.length })),
+      evs.length ? ul : el("p", { class: "muted" }, T("Aucun événement visible avec les filtres actuels."))));
   }
 
   function selectPlace(id) {
@@ -476,10 +477,10 @@
       .filter(p => state.games.has(p.game || "both"))
       .forEach(p => box.append(el("div", { class: "person" },
         el("h3", {}, p.name),
-        el("div", { class: "role" }, p.role + (p.league ? " · ligue " + p.league : "")),
+        el("div", { class: "role" }, p.role + (p.league ? T(" · ligue ") + p.league : "")),
         el("p", {}, linkify(p.desc, "p:" + PEOPLE.indexOf(p))),
         el("div", { class: "links" }, (p.events || []).filter(id => eventById[id]).map(id => el("button", { class: "ev-link", onclick: () => gotoEvent(id) }, "↳ " + eventById[id].title))))));
-    if (!box.children.length) box.append(el("p", { class: "empty" }, "Aucun personnage ne correspond."));
+    if (!box.children.length) box.append(el("p", { class: "empty" }, T("Aucun personnage ne correspond.")));
   }
 
   /* ---------- Campagne (récit acte par acte) ---------- */
@@ -495,7 +496,7 @@
     }, g.title)));
     const g = CAMPAIGN.find(x => x.id === campGame); if (!g) return;
     box.append(el("p", { class: "camp-intro" }, linkify(g.intro)));
-    if (!g.acts.length) { box.append(el("p", { class: "empty" }, "Cette partie est en cours de rédaction.")); return; }
+    if (!g.acts.length) { box.append(el("p", { class: "empty" }, T("Cette partie est en cours de rédaction."))); return; }
     g.acts.forEach(a => {
       nav.append(el("button", { type: "button", onclick: () => document.getElementById("act-" + a.id).scrollIntoView({ behavior: "smooth", block: "start" }) },
         el("b", {}, a.num), a.title));
@@ -503,22 +504,22 @@
       const lk = t => linkify(t).map(n => { if (n.nodeType) { if (used.has(n.dataset.key)) return n.textContent; used.add(n.dataset.key); } return n; });
       box.append(el("article", { class: "act", id: "act-" + a.id },
         el("header", {},
-          el("div", { class: "act-num" }, a.num + (a.town ? " · ville : " + a.town : "")),
+          el("div", { class: "act-num" }, a.num + (a.town ? T(" · ville : ") + a.town : "")),
           el("h2", {}, a.title),
           a.zones && !a.story.some(p => p.where) ? el("div", { class: "act-zones" }, a.zones) : null),
-        el("h3", {}, "L'histoire de l'exilé"),
+        el("h3", {}, T("L'histoire de l'exilé")),
         a.story.some(p => p.where)
           ? el("ol", { class: "itin" }, a.story.map((p, i) => el("li", { class: "itin-step", id: "step-" + a.id + "-" + i },
               p.where ? el("div", { class: "itin-where" }, p.where, noteIcons(notesByStep[a.id + "|" + p.where])) : null, String(p.text || p).split(/\n/).map(t => el("p", {}, lk(t))))))
           : a.story.map(p => el("p", {}, lk(p))),
-        a.npcs && a.npcs.length ? [el("h3", {}, "Personnages de l'acte"),
+        a.npcs && a.npcs.length ? [el("h3", {}, T("Personnages de l'acte")),
           el("ul", { class: "act-npcs" }, a.npcs.map(n => el("li", {}, el("b", {}, n.name), " — ", lk(n.role))))] : null,
-        a.lore && a.lore.length ? [el("h3", {}, "Textes trouvés en chemin"),
+        a.lore && a.lore.length ? [el("h3", {}, T("Textes trouvés en chemin")),
           el("div", { class: "act-lore" }, a.lore.map(l => el("div", { class: "lore-item" },
-            el("div", { class: "lore-title" }, l.title), el("div", { class: "lore-where" }, "Trouvé : " + l.where), el("p", {}, lk(l.text)))))] : null,
-        a.events && a.events.length ? el("div", { class: "links act-links" }, "Sur la frise : ",
+            el("div", { class: "lore-title" }, l.title), el("div", { class: "lore-where" }, T("Trouvé : ") + l.where), el("p", {}, lk(l.text)))))] : null,
+        a.events && a.events.length ? el("div", { class: "links act-links" }, T("Sur la frise : "),
           a.events.filter(id => eventById[id]).map(id => el("button", { class: "ev-link", onclick: () => gotoEvent(id) }, "↳ " + eventById[id].title))) : null,
-        el("div", { class: "src" }, "Sources : ", (a.src || []).map((s, i) => [i ? " · " : "", el("a", { href: s[1], target: "_blank", rel: "noopener" }, s[0])]))
+        el("div", { class: "src" }, T("Sources : "), (a.src || []).map((s, i) => [i ? " · " : "", el("a", { href: s[1], target: "_blank", rel: "noopener" }, s[0])]))
       ));
     });
   }
@@ -534,49 +535,49 @@
   /* ---------- Notes & sources ---------- */
   function renderNotes() {
     const box = $("#notes"); box.innerHTML = "";
-    box.append(el("p", { class: "muted" }, "Cette page sépare clairement les faits sourcés (frise et carte) de mes propres déductions et des incohérences repérées en croisant les sources."));
-    box.append(el("p", { class: "muted" }, "Dans la frise et la campagne, une pastille ! (incohérence) ou ? (déduction) à côté d'un titre renvoie ici, à la note concernée."));
+    box.append(el("p", { class: "muted" }, T("Cette page sépare clairement les faits sourcés (frise et carte) de mes propres déductions et des incohérences repérées en croisant les sources.")));
+    box.append(el("p", { class: "muted" }, T("Dans la frise et la campagne, une pastille ! (incohérence) ou ? (déduction) à côté d'un titre renvoie ici, à la note concernée.")));
     const card = n => el("div", { class: "note " + n.type, id: n.id },
-      el("div", { class: "kind" }, n.type === "incoherence" ? "INCOHÉRENCE / CONTRADICTION" : "DÉDUCTION"),
+      el("div", { class: "kind" }, T(n.type === "incoherence" ? "INCOHÉRENCE / CONTRADICTION" : "DÉDUCTION")),
       el("h3", {}, n.title), el("p", {}, n.text),
-      (n.ev || []).filter(id => eventById[id]).length ? el("div", { class: "links note-links" }, "Sur la frise : ",
+      (n.ev || []).filter(id => eventById[id]).length ? el("div", { class: "links note-links" }, T("Sur la frise : "),
         n.ev.filter(id => eventById[id]).map(id => el("button", { class: "ev-link", type: "button", onclick: () => gotoEvent(id) }, "↳ " + eventById[id].title))) : null,
-      (n.steps || []).length ? el("div", { class: "links note-links" }, "Dans la campagne : ", n.steps.map(([id, w]) => {
+      (n.steps || []).length ? el("div", { class: "links note-links" }, T("Dans la campagne : "), n.steps.map(([id, w]) => {
         const g = CAMPAIGN.find(x => x.acts.some(a => a.id === id)); if (!g) return null;
         const a = g.acts.find(x => x.id === id);
         return el("button", { class: "ev-link", type: "button", onclick: () => gotoStep(id, w) }, "↳ " + GAMES[g.game] + " · " + a.num + " · " + w);
       })) : null,
-      n.act ? el("div", { class: "links note-links" }, "Dans la campagne : ",
+      n.act ? el("div", { class: "links note-links" }, T("Dans la campagne : "),
         el("button", { class: "ev-link", type: "button", onclick: () => gotoStep(n.act.id, n.step) }, "↳ " + n.act.num + (n.step ? " · " + n.step : ""))) : null);
-    box.append(el("h2", { class: "notes-group" }, "Histoire du monde et ligues"));
+    box.append(el("h2", { class: "notes-group" }, T("Histoire du monde et ligues")));
     ALL_NOTES.filter(n => !n.act).forEach(n => box.append(card(n)));
     (window.CAMPAIGN || []).forEach(g => {
       const list = ALL_NOTES.filter(n => n.gameId === g.id); if (!list.length) return;
-      box.append(el("h2", { class: "notes-group" }, "Campagne – " + g.title));
+      box.append(el("h2", { class: "notes-group" }, T("Campagne – ") + g.title));
       list.forEach(n => box.append(card(n)));
     });
   }
   function renderSources() {
     const box = $("#sources"); box.innerHTML = "";
-    box.append(el("h2", {}, "Sources consultées"),
-      el("p", { class: "muted" }, "Le lore provient principalement du PoE Wiki communautaire (poewiki.net) et du PoE2 Wiki (poe2wiki.net), qui compilent eux-mêmes les dialogues, les textes d'ambiance et les objets du jeu. Les positions sur la carte sont schématiques : elles reposent sur les orientations données par les textes (« à l'ouest », « au sud-est »…), pas sur un relevé de la carte officielle."),
+    box.append(el("h2", {}, T("Sources consultées")),
+      el("p", { class: "muted" }, T("Le lore provient principalement du PoE Wiki communautaire (poewiki.net) et du PoE2 Wiki (poe2wiki.net), qui compilent eux-mêmes les dialogues, les textes d'ambiance et les objets du jeu. Les positions sur la carte sont schématiques : elles reposent sur les orientations données par les textes (« à l'ouest », « au sud-est »…), pas sur un relevé de la carte officielle.")),
       el("ul", {}, Object.values(SOURCES).map(s => el("li", {}, el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.label)))),
-      el("h2", { id: "mentions" }, "Licence et mentions légales"),
-      el("h3", {}, "Site de fan non officiel"),
-      el("p", {}, "Site sans but commercial, sans lien avec Grinding Gear Games, qui ne l'a ni approuvé ni soutenu. Path of Exile, Path of Exile 2, leurs noms, personnages, textes et citations appartiennent à Grinding Gear Games. Les courtes citations du jeu sont reproduites à des fins d'information, avec leur source."),
-      el("h3", {}, "Licence"),
-      el("p", {}, "Les informations proviennent des wikis communautaires poewiki.net et poe2wiki.net, publiés sous licence ",
-        el("a", { href: "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.fr", target: "_blank", rel: "noopener" }, "CC BY-NC-SA 3.0"),
-        " (attribution, pas d'utilisation commerciale, partage dans les mêmes conditions). Les textes, les données et le code de ce site, qui en sont adaptés, sont publiés sous la même licence. Polices Cinzel et EB Garamond : SIL Open Font License, via Google Fonts."),
-      el("h3", {}, "Réalisé avec une intelligence artificielle"),
-      el("p", {}, "Ce site a été réalisé avec l'aide de l'IA Claude (Anthropic) : lecture des wikis, rédaction des textes en français et code. La direction du projet, les choix et la relecture sont humains. Les textes ont été vérifiés dans les pages des wikis, mais des erreurs restent possibles ; les déductions et les contradictions sont signalées dans l'onglet Notes. La démarche complète est décrite dans le fichier DEMARCHE.md du dépôt."),
-      el("h3", {}, "Mentions légales"),
+      el("h2", { id: "mentions" }, T("Licence et mentions légales")),
+      el("h3", {}, T("Site de fan non officiel")),
+      el("p", {}, T("Site sans but commercial, sans lien avec Grinding Gear Games, qui ne l'a ni approuvé ni soutenu. Path of Exile, Path of Exile 2, leurs noms, personnages, textes et citations appartiennent à Grinding Gear Games. Les courtes citations du jeu sont reproduites à des fins d'information, avec leur source.")),
+      el("h3", {}, T("Licence")),
+      el("p", {}, T("Les informations proviennent des wikis communautaires poewiki.net et poe2wiki.net, publiés sous licence "),
+        el("a", { href: "https://creativecommons.org/licenses/by-nc-sa/3.0/deed." + (window.LANG === "en" ? "en" : "fr"), target: "_blank", rel: "noopener" }, "CC BY-NC-SA 3.0"),
+        T(" (attribution, pas d'utilisation commerciale, partage dans les mêmes conditions). Les textes, les données et le code de ce site, qui en sont adaptés, sont publiés sous la même licence. Polices Cinzel et EB Garamond : SIL Open Font License, via Google Fonts.")),
+      el("h3", {}, T("Réalisé avec une intelligence artificielle")),
+      el("p", {}, T("Ce site a été réalisé avec l'aide de l'IA Claude (Anthropic) : lecture des wikis, rédaction des textes en français et code. La direction du projet, les choix et la relecture sont humains. Les textes ont été vérifiés dans les pages des wikis, mais des erreurs restent possibles ; les déductions et les contradictions sont signalées dans l'onglet Notes. La démarche complète est décrite dans le fichier DEMARCHE.md du dépôt.")),
+      el("h3", {}, T("Mentions légales")),
       el("ul", {},
-        el("li", {}, "Éditeur : un particulier, à titre non professionnel ; son identité a été communiquée à l'hébergeur (article 6-III-2 de la loi pour la confiance dans l'économie numérique)."),
-        el("li", {}, "Hébergeur : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis."),
-        el("li", {}, "Contact : onglet « Issues » du dépôt GitHub du site.")),
-      el("h3", {}, "Données personnelles"),
-      el("p", {}, "Le site ne collecte aucune donnée personnelle : pas de compte, pas de formulaire, pas de cookie, pas de statistiques. Il garde seulement dans votre navigateur le fait que vous avez fermé le panneau d'accueil. Comme pour tout site, l'hébergeur (GitHub) et Google Fonts reçoivent l'adresse IP des visiteurs pour servir les fichiers."));
+        el("li", {}, T("Éditeur : un particulier, à titre non professionnel ; son identité a été communiquée à l'hébergeur (article 6-III-2 de la loi pour la confiance dans l'économie numérique).")),
+        el("li", {}, T("Hébergeur : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.")),
+        el("li", {}, T("Contact : onglet « Issues » du dépôt GitHub du site."))),
+      el("h3", {}, T("Données personnelles")),
+      el("p", {}, T("Le site ne collecte aucune donnée personnelle : pas de compte, pas de formulaire, pas de cookie, pas de statistiques. Il garde seulement dans votre navigateur le fait que vous avez fermé le panneau d'accueil et la langue choisie. Comme pour tout site, l'hébergeur (GitHub) et Google Fonts reçoivent l'adresse IP des visiteurs pour servir les fichiers.")));
   }
 
   /* ---------- Fenêtre contextuelle (glossaire) ---------- */
@@ -585,7 +586,7 @@
   function popEntry(key) {
     if (key.startsWith("cert:")) {
       const c = (window.CERTAINTY_HELP || {})[key.slice(5)];
-      return c ? { kind: "Fiabilité de la date", title: c.title, text: c.text, events: [] } : null;
+      return c ? { kind: T("Fiabilité de la date"), title: c.title, text: c.text, events: [] } : null;
     }
     return GL[key] || null;
   }
@@ -597,14 +598,14 @@
     const evs = (g.events || []).filter(id => eventById[id]);
     pop.append(...[
       el("div", { class: "pop-head" },
-        popStack.length > 1 ? el("button", { class: "pop-back", type: "button", title: "Retour", onclick: () => { popStack.pop(); const k = popStack.pop(); openPop(k, null, true); } }, "←") : null,
+        popStack.length > 1 ? el("button", { class: "pop-back", type: "button", title: T("Retour"), onclick: () => { popStack.pop(); const k = popStack.pop(); openPop(k, null, true); } }, "←") : null,
         el("span", { class: "pop-kind" }, g.kind),
-        el("button", { class: "pop-close", type: "button", title: "Fermer (Échap)", onclick: closePop }, "×")),
+        el("button", { class: "pop-close", type: "button", title: T("Fermer (Échap)"), onclick: closePop }, "×")),
       el("h4", {}, g.title),
       g.sub ? el("div", { class: "pop-sub" }, g.sub) : null,
       el("p", {}, linkify(g.text, key)),
-      g.place && placeById[g.place] && !placeById[g.place].offmap ? el("button", { class: "place-link", type: "button", onclick: () => { closePop(); gotoPlace(g.place); } }, "⌖ Voir sur la carte") : null,
-      evs.length ? el("div", { class: "pop-evs" }, el("small", {}, "Dans la frise :"),
+      g.place && placeById[g.place] && !placeById[g.place].offmap ? el("button", { class: "place-link", type: "button", onclick: () => { closePop(); gotoPlace(g.place); } }, "⌖ " + T("Voir sur la carte")) : null,
+      evs.length ? el("div", { class: "pop-evs" }, el("small", {}, T("Dans la frise :")),
         evs.slice(0, 8).map(id => el("button", { class: "ev-link", type: "button", onclick: () => { closePop(); gotoEvent(id); } }, "↳ " + eventById[id].title))) : null
     ].filter(Boolean));
     pop.hidden = false;
@@ -656,7 +657,7 @@
 
   function render() {
     const list = allEvents.filter(matches);
-    $("#count").textContent = `${list.length} / ${allEvents.length} événements`;
+    $("#count").textContent = Tf("{n} / {t} événements", { n: list.length, t: allEvents.length });
     updFilterBtn();
     renderTimeline(list);
     updateMarkers(list);
@@ -668,21 +669,40 @@
     const box = $("#welcome"); if (!box) return;
     const close = () => { box.hidden = true; try { localStorage.setItem("accueilVu", "1"); } catch (e) {} };
     box.append(
-      el("button", { class: "welcome-close", type: "button", title: "Fermer", onclick: close }, "×"),
-      el("h2", {}, "Bienvenue à Wraeclast"),
-      el("p", {}, "Ce site rassemble l'histoire du monde de Path of Exile 1 et 2, des origines jusqu'aux campagnes, d'après les textes des wikis. Rien n'est inventé : les suppositions et les contradictions sont signalées à part."),
+      el("button", { class: "welcome-close", type: "button", title: T("Fermer"), onclick: close }, "×"),
+      el("h2", {}, T("Bienvenue à Wraeclast")),
+      el("p", {}, T("Ce site rassemble l'histoire du monde de Path of Exile 1 et 2, des origines jusqu'aux campagnes, d'après les textes des wikis. Rien n'est inventé : les suppositions et les contradictions sont signalées à part.")),
       el("ul", {},
-        el("li", {}, el("b", {}, "Vous découvrez le jeu ? "), "Commencez par l'onglet ", el("button", { class: "inline-link", type: "button", onclick: () => { close(); showView("campaign"); window.scrollTo(0, 0); } }, "Campagne"), ", qui raconte l'aventure acte par acte."),
-        el("li", {}, el("b", {}, "La Frise "), "range les événements par époque. La barre de couleur à gauche d'une carte indique son thème, et l'étiquette ⓘ dit si la date est certaine. Une carte marquée « Ligue » vient d'un contenu saisonnier : le filtre « Ligues » permet de les masquer."),
-        el("li", {}, el("b", {}, "Les mots soulignés "), "ouvrent une courte définition. Les bandeaux ⤷ et ⤵ relient un événement à sa suite. Une pastille ! ou ? renvoie vers une incohérence ou une déduction expliquée dans l'onglet Notes."),
-        el("li", {}, el("b", {}, "La Carte et les Personnages "), "montrent les mêmes événements par lieu et par personne. L'onglet ", el("i", {}, "Notes & incohérences"), " explique les points où les sources se contredisent.")),
-      el("button", { class: "welcome-ok", type: "button", onclick: close }, "Compris"));
+        el("li", {}, el("b", {}, T("Vous découvrez le jeu ? ")), T("Commencez par l'onglet "), el("button", { class: "inline-link", type: "button", onclick: () => { close(); showView("campaign"); window.scrollTo(0, 0); } }, T("Campagne")), T(", qui raconte l'aventure acte par acte.")),
+        el("li", {}, el("b", {}, T("La Frise ")), T("range les événements par époque. La barre de couleur à gauche d'une carte indique son thème, et l'étiquette ⓘ dit si la date est certaine. Une carte marquée « Ligue » vient d'un contenu saisonnier : le filtre « Ligues » permet de les masquer.")),
+        el("li", {}, el("b", {}, T("Les mots soulignés ")), T("ouvrent une courte définition. Les bandeaux ⤷ et ⤵ relient un événement à sa suite. Une pastille ! ou ? renvoie vers une incohérence ou une déduction expliquée dans l'onglet Notes.")),
+        el("li", {}, el("b", {}, T("La Carte et les Personnages ")), T("montrent les mêmes événements par lieu et par personne. L'onglet "), el("i", {}, T("Notes & incohérences")), T(" explique les points où les sources se contredisent."))),
+      el("button", { class: "welcome-ok", type: "button", onclick: close }, T("Compris")));
     let seen = false; try { seen = localStorage.getItem("accueilVu") === "1"; } catch (e) {}
     box.hidden = seen;
     const help = $("#helpBtn"); if (help) help.onclick = () => { box.hidden = false; showView("timeline"); window.scrollTo(0, 0); };
   }
 
+  /* ---------- Langue : textes fixes de index.html et bouton FR/EN ---------- */
+  function translateStatic() {
+    document.querySelectorAll("[data-t]").forEach(n => { n.textContent = T(n.textContent); });
+    document.querySelectorAll("[data-t-html]").forEach(n => { n.innerHTML = T(n.innerHTML.trim()); });
+    ["title", "placeholder", "aria-label"].forEach(at => document.querySelectorAll("[" + at + "]").forEach(n => {
+      if (n.closest("svg") && at !== "aria-label") return;
+      n.setAttribute(at, T(n.getAttribute(at)));
+    }));
+    document.title = T(document.title);
+    if (!window.I18N_BUTTON) return;
+    const other = window.LANG === "en" ? "fr" : "en";
+    const b = el("button", { type: "button", class: "lang-btn", lang: other,
+      title: other === "en" ? "Read this site in English" : "Lire ce site en français",
+      onclick: () => window.setLang(other) }, other.toUpperCase());
+    const help = $("#helpBtn");
+    if (help) help.before(b);
+  }
+
   function init() {
+    translateStatic();
     document.body.append(pop);
     buildWelcome();
     buildFilters();
@@ -694,8 +714,8 @@
     render();
     document.querySelectorAll(".tabs button[data-view]").forEach(b => b.onclick = () => showView(b.dataset.view));
     const foot = el("footer", { class: "site-foot" },
-      "Site de fan non officiel et non commercial · réalisé avec l'aide de l'IA Claude · ",
-      el("button", { type: "button", class: "inline-link", onclick: () => { showView("sources"); requestAnimationFrame(() => { const m = document.getElementById("mentions"); if (m) m.scrollIntoView({ block: "start" }); }); } }, "Licence et mentions légales"));
+      T("Site de fan non officiel et non commercial · réalisé avec l'aide de l'IA Claude · "),
+      el("button", { type: "button", class: "inline-link", onclick: () => { showView("sources"); requestAnimationFrame(() => { const m = document.getElementById("mentions"); if (m) m.scrollIntoView({ block: "start" }); }); } }, T("Licence et mentions légales")));
     document.querySelector("main").after(foot);
     const h = decodeURIComponent(location.hash.slice(1));
     if (h.startsWith("evenement=")) gotoEvent(h.split("=")[1]);

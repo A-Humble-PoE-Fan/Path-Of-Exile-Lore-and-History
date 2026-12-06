@@ -6,22 +6,22 @@
 <title>Chroniques de Wraeclast</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=37">
+<link rel="stylesheet" href="css/style.css?v=38">
 </head>
 <body>
 <div class="sticky-top" id="stickyTop">
 <header class="top">
   <div class="brand">
-    <h1>Chroniques de Wraeclast</h1>
-    <p>Frise chronologique et carte du lore de <em>Path of Exile</em> 1 &amp; 2</p>
+    <h1 data-t>Chroniques de Wraeclast</h1>
+    <p data-t-html>Frise chronologique et carte du lore de <em>Path of Exile</em> 1 &amp; 2</p>
   </div>
   <nav class="tabs" role="tablist">
-    <button role="tab" data-view="timeline" class="active">Frise</button>
-    <button role="tab" data-view="campaign">Campagne</button>
-    <button role="tab" data-view="map">Carte</button>
-    <button role="tab" data-view="people">Personnages</button>
-    <button role="tab" data-view="notes">Notes &amp; incohérences</button>
-    <button role="tab" data-view="sources">Sources</button>
+    <button role="tab" data-view="timeline" class="active" data-t>Frise</button>
+    <button role="tab" data-view="campaign" data-t>Campagne</button>
+    <button role="tab" data-view="map" data-t>Carte</button>
+    <button role="tab" data-view="people" data-t>Personnages</button>
+    <button role="tab" data-view="notes" data-t>Notes &amp; incohérences</button>
+    <button role="tab" data-view="sources" data-t>Sources</button>
     <button type="button" id="helpBtn" class="help-btn" title="Afficher l'aide de départ">?</button>
   </nav>
 </header>
@@ -57,16 +57,16 @@
           <button id="zoomReset" title="Recentrer">⟲</button>
         </div>
         <div class="map-legend">
-          <span><i class="dot texte"></i>Position appuyée par un texte</span>
-          <span><i class="dot approx"></i>Position estimée</span>
-          <span class="muted">Carte schématique, pas un relevé exact</span>
+          <span><i class="dot texte"></i><span data-t>Position appuyée par un texte</span></span>
+          <span><i class="dot approx"></i><span data-t>Position estimée</span></span>
+          <span class="muted" data-t>Carte schématique, pas un relevé exact</span>
         </div>
       </div>
       <aside class="map-panel" id="mapPanel">
-        <h2>Lieux</h2>
-        <p class="muted">Cliquez sur un lieu pour voir son histoire. Les événements filtrés en haut de page restent filtrés ici.</p>
+        <h2 data-t>Lieux</h2>
+        <p class="muted" data-t>Cliquez sur un lieu pour voir son histoire. Les événements filtrés en haut de page restent filtrés ici.</p>
         <div id="placeDetail"></div>
-        <h3>Lieux hors carte</h3>
+        <h3 data-t>Lieux hors carte</h3>
         <ul id="offmapList" class="offmap"></ul>
       </aside>
     </div>
@@ -86,10 +86,11 @@
 </main>
 
 
-<script src="js/data.js?v=37"></script>
-<script src="js/leagues.js?v=37"></script>
-<script src="js/glossary.js?v=37"></script>
-<script src="js/campaign.js?v=37"></script>
-<script src="js/app.js?v=37"></script>
+<script src="js/data.js?v=38"></script>
+<script src="js/leagues.js?v=38"></script>
+<script src="js/glossary.js?v=38"></script>
+<script src="js/campaign.js?v=38"></script>
+<script src="js/i18n.js?v=38"></script>
+<script src="js/app.js?v=38"></script>
 </body>
 </html>
