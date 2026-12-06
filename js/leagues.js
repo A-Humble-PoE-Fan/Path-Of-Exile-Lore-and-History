@@ -17,7 +17,7 @@ window.LEAGUE_SOURCES = {
 /* Nouvelle ère pour les ligues « du présent » (rencontres de l'exilé). */
 ERAS.splice(ERAS.findIndex(e => e.id === "atlas") + 1, 0, {
   id: "leagues", name: "Path of Exile 1 – Les ligues", range: "Présent de l'exilé (≈ 1600 IC) · sorties 2013 → 2026",
-  desc: "Chaque ligue ajoute des personnages et des menaces à l'univers. Le jeu ne donne aucune date du calendrier impérial pour les ligues : elles se déroulent dans le « présent » de l'exilé, vers 1600 IC. L'année indiquée ensuite est celle de leur sortie réelle, qui sert à les ranger. Leur contenu se déroule dans le « présent » de l'exilé, sauf quand le lore remonte le temps : ces entrées-là sont rangées dans l'ère historique correspondante."
+  desc: "Chaque ligue ajoute des personnages et des menaces à l'univers. Le jeu ne donne aucune date du calendrier impérial pour les ligues : elles se déroulent dans le « présent » de l'exilé, vers 1600 IC. L'année indiquée ensuite est celle de leur sortie réelle, qui sert à les ranger. Quand le lore d'une ligue remonte le temps, l'entrée est rangée dans l'ère historique correspondante."
 });
 
 const L = (name, ver, date) => ({ leagueName: `${name} (${ver})`, leagueInfo: `Sortie : ${date}` });
@@ -69,8 +69,8 @@ window.LEAGUE_EVENTS = [
     text: "Cadiro Perandus, dont l'existence est prolongée par un pacte avec Prospero, apparaît à l'exilé et échange des objets contre des Pièces Perandus. Ses caches, qui contiennent le trésor impérial volé avant la chute de Sarn, sont gardées par les débiteurs morts de la famille.",
     places: ["sarn"], src: ["leagues", "hist"] }, L("Perandus", "2.2.0", "4 mars 2016")),
   Object.assign({ id: "lg_legion", era: "purity", after: "axiom", date: "Batailles figées dans le temps", certainty: "relative", game: "poe1", cat: "war",
-    title: "Legion : le Domaine du Conflit éternel",
-    text: "Des Monolithes révèlent des batailles entre Légions, figées dans le temps. Les Vaal étudiaient déjà ces monolithes dans le Temple d'Atzoatl. Parmi les factions du Domaine du Conflit éternel figure l'Empire éternel, mené par le général Marceus Lioneye. Un monolithe près de l'Étendard de Lioneye fige l'affrontement entre Karui et Éternels.",
+    title: "Legion : le Domaine du Conflit intemporel",
+    text: "Des Monolithes révèlent des batailles entre Légions, figées dans le temps. Les Vaal étudiaient déjà ces monolithes dans le Temple d'Atzoatl. Parmi les factions du Domaine du Conflit intemporel figure l'Empire éternel, mené par le général Marceus Lioneye. Un monolithe près de l'Étendard de Lioneye fige l'affrontement entre Karui et Éternels.",
     places: ["lioneye"], src: ["leagues", "hist"] }, L("Legion", "3.7.0", "7 juin 2019")),
   Object.assign({ id: "lg_synthesis", era: "atlas", after: "shaper_elder", date: "Mémoires de l'Atlas", certainty: "relative", game: "poe1", cat: "atlas",
     title: "Synthesis : Cavas était Venarius",
@@ -92,7 +92,7 @@ window.LEAGUE_EVENTS = [
     places: [], src: ["leagues"] }, L("Domination / Nemesis", "1.0.0", "23 octobre 2013")),
   Object.assign({ id: "lg_invasion", era: "leagues", date: "≈ 1600 IC · sortie 2014", certainty: "approx", game: "poe1", cat: "war",
     title: "Ambush & Invasion : coffres piégés et envahisseurs",
-    text: "Ces ligues sortent avec l'extension Sacrifice of the Vaal. Dans Ambush, les coffres-forts sont gardés par des monstres en embuscade ; dans Invasion, des monstres « venus de tout Wraeclast » envahissent chaque zone, chacun avec son boss.",
+    text: "Ces ligues sortent avec l'extension Sacrifice of the Vaal. Dans Ambush, les coffres-forts sont gardés par des monstres en embuscade ; dans Invasion, des monstres venus de tout Wraeclast envahissent chaque zone, chacun avec son boss.",
     places: [], src: ["leagues"] }, L("Ambush / Invasion", "1.1.0", "5 mars 2014")),
   Object.assign({ id: "lg_beyond", era: "leagues", date: "≈ 1600 IC · sortie 2014", certainty: "approx", game: "poe1", cat: "atlas",
     title: "Beyond : des démons d'outre-dimension",
@@ -124,7 +124,7 @@ window.LEAGUE_EVENTS = [
     places: [], src: ["leagues", "exp", "npcs"] }, L("Breach / Keepers", "2.5.0 · 3.27.0", "2 déc. 2016 · 31 oct. 2025")),
   Object.assign({ id: "lg_harbinger", era: "leagues", date: "≈ 1600 IC · sortie 2017", certainty: "approx", game: "poe1", cat: "atlas",
     title: "Harbinger : les Hérauts",
-    text: "Ligue sortie avec The Fall of Oriath (3.0). Les Hérauts sont des entités d'outre-monde invulnérables, qu'on ne peut vaincre qu'en tuant leurs serviteurs, et qui laissent des éclats de monnaies inconnues sur Wraeclast. Ils ont été retirés du jeu en 3.28.0, « pour l'instant ».",
+    text: "Ligue sortie avec The Fall of Oriath (3.0). Les Hérauts sont des entités d'outre-monde invulnérables, qu'on ne peut vaincre qu'en tuant leurs serviteurs, et qui laissent des éclats de monnaies inconnues sur Wraeclast. Ils ont été retirés du jeu en 3.28.0.",
     places: [], src: ["leagues"] }, L("Harbinger", "3.0.0", "4 août 2017")),
   Object.assign({ id: "lg_bestiary", era: "leagues", date: "≈ 1600 IC · sortie 2018", certainty: "approx", game: "poe1", cat: "gods",
     title: "Bestiary : Einhar et les Premiers",
@@ -144,7 +144,7 @@ window.LEAGUE_EVENTS = [
     places: [], src: ["leagues", "npcs"] }, L("Metamorph", "3.9.0", "13 décembre 2019")),
   Object.assign({ id: "lg_delirium", era: "leagues", date: "≈ 1600 IC · sortie 2020", certainty: "approx", game: "poe1", cat: "atlas",
     title: "Delirium : le Miroir et le Simulacre",
-    text: "Traverser un Miroir du Délire plonge la zone dans un brouillard qui engendre et renforce des monstres. Le Simulacre pose la question : « Comment vaincre ce qui demeure en toi ? » La « voix étrange » des miroirs serait Tangmazu, selon Sin. Dans PoE2, Tangmazu s'échappe par un Miroir du Délire (acte 4), et l'Aîné Madox, prisonnier d'un miroir, annonce le retour du Corbeau farceur. Je n'ai pas trouvé d'autre lore sur l'entité du Délire.",
+    text: "Traverser un Miroir du Délire plonge la zone dans un brouillard qui engendre et renforce des monstres. Le Simulacre pose la question : « Comment vaincre ce qui demeure en toi ? » La « voix étrange » des miroirs serait Tangmazu, selon Sin. Dans PoE2, Tangmazu s'échappe par un Miroir du Délire (acte 4), et l'Aîné Madox, prisonnier d'un miroir, annonce le retour du Corbeau farceur. Aucun autre lore n'a été trouvé sur l'entité du Délire.",
     places: [], src: ["leagues", "npcs"] }, L("Delirium", "3.10.0", "13 mars 2020")),
   Object.assign({ id: "lg_harvest", era: "leagues", date: "≈ 1600 IC · sortie 2020", certainty: "approx", game: "poe1", cat: "gods",
     title: "Harvest : Oshabi et le Bosquet sacré",
@@ -152,7 +152,7 @@ window.LEAGUE_EVENTS = [
     places: [], src: ["leagues", "npcs"] }, L("Harvest", "3.11.0", "19 juin 2020")),
   Object.assign({ id: "lg_heist", era: "leagues", date: "≈ 1600 IC · sortie 2020", certainty: "approx", game: "poe1", cat: "people",
     title: "Heist : le Port des Voleurs et l'Anneau",
-    text: "Depuis le Port des Voleurs, la guilde de l'Anneau monte des cambriolages avec des voleurs à gages. Faustus le Receleur y échange des reliques historiques (l'Ibis doré, le Bâton du premier Mangeur de péchés…). Isla et Faustus rejoindront plus tard Kingsmarch. Un contrat inédit sur le Livre de Jamanra prouvait que celui-ci avait été empoisonné par les Maraketh. Les « répliques » d'objets racontent une autre histoire : un centre de recherche dirigé par Qotra, financé par les Templiers à qui l'on cache le vrai but, fabrique des copies d'objets légendaires. Les chercheurs (Arn, Graven, Olesya, Ksaret) constatent que leurs « conséquences imprévues » modifient déjà le passé ; après « l'Incident », leurs propres troupes se retournent contre eux.",
+    text: "Depuis le Port des Voleurs, la guilde de l'Anneau monte des cambriolages avec des voleurs à gages. Faustus le Receleur y échange des reliques historiques (l'Ibis doré, le Bâton du premier Mangeur de péchés…). Isla et Faustus rejoindront plus tard Kingsmarch. Un contrat inédit sur le Livre de Jamanra prouvait que celui-ci avait été empoisonné par les Maraketh. Les « répliques » d'objets racontent une autre histoire : un centre de recherche dirigé par Qotra, financé par les Templiers à qui l'on cache le vrai but, fabrique des copies d'objets légendaires. Les chercheurs (Arn, Graven, Olesya, Ksaret) constatent que leurs « conséquences imprévues » modifient déjà le passé ; après « l'Incident », leurs avant-postes tombent et ils doivent prendre les armes pour survivre.",
     places: [], src: ["leagues", "hist", "exp", "items1"] }, L("Heist", "3.12.0", "18 septembre 2020")),
   Object.assign({ id: "lg_ritual", era: "leagues", date: "≈ 1600 IC · sortie 2021", certainty: "approx", game: "poe1", cat: "gods",
     title: "Ritual & Echoes of the Atlas",
@@ -223,7 +223,7 @@ window.LEAGUE_PLACES = [
   { id: "breach_realm", name: "Royaume des Brèches", offmap: true, game: "both", desc: "Royaume parallèle des cinq Seigneurs des Brèches (Xoph, Tul, Esh, Uul-Netol, Chayula)." },
   { id: "sacred_grove", name: "Bosquet sacré", offmap: true, game: "poe1", desc: "Le jardin d'Oshabi (Harvest)." },
   { id: "rogue_harbour", name: "Port des Voleurs", offmap: true, game: "poe1", desc: "Quartier général de l'Anneau (Heist). Sa position n'est pas donnée." },
-  { id: "timeless", name: "Domaine du Conflit éternel", offmap: true, game: "poe1", desc: "Champ de bataille figé hors du temps des Légions." },
+  { id: "timeless", name: "Domaine du Conflit intemporel", offmap: true, game: "poe1", desc: "Champ de bataille figé hors du temps des Légions." },
   { id: "sanctum", name: "Sanctuaire interdit", offmap: true, game: "poe1", desc: "Lieu de Lycia (Sanctum)." },
   { id: "astral", name: "Plan astral", offmap: true, game: "poe1", desc: "Plan où l'exilé libère des djinns aux côtés de Varashta (Mirage)." }
 ];
