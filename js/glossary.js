@@ -200,7 +200,7 @@ window.GLOSSARY = [
     text: "PNJ de Kingsmarch introduit par la ligue Settlers (3.25). Elle évoque la couche de cendres volcaniques enfouie dans le sol, trace de l'Hiver du Monde.",
     events: ["winter", "lg_settlers"] },
   { id: "kahuturoa", kind: "Personnage", title: "Kahuturoa", terms: ["Kahuturoa"],
-    text: "Chef karui de la tribu Rongokurai. Défunt, il réside dans les Salles des Morts, où on le rencontre dans la ligue Ancestor (3.22). Ses dialogues renseignent sur des époques très anciennes.",
+    text: "Chef karui de la tribu Rongokurai. Défunt, il réside dans les Salles des Morts, où on le rencontre dans la ligue Ancestor. Ses dialogues renseignent sur des époques très anciennes.",
     events: ["oriath_found", "lg_ancestor"] },
   { id: "uzaza", kind: "Personnage", title: "Uzaza et Putembo", terms: ["Uzaza", "Putembo"],
     text: "Rois de la civilisation primitive. Uzaza, le « Premier Roi », en est le fondateur : il mène son peuple vers sa future terre pendant un hiver rigoureux. Putembo, plus tard, est un tyran qui fait tailler la pierre pour sa forteresse ; il est renversé par son esclave Aul. Tous deux sont connus par des anneaux uniques à leur nom.",

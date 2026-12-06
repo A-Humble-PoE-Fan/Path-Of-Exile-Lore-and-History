@@ -139,7 +139,7 @@ EN.glossary = {
   sonja: { kind: "Character", title: "Sonja, the Farmer", terms: ["Sonja"],
     text: "A Kingsmarch NPC introduced by the Settlers league (3.25). She mentions the layer of volcanic ash buried in the soil, a trace of the Winter of the World." },
   kahuturoa: { kind: "Character", title: "Kahuturoa", terms: ["Kahuturoa"],
-    text: "A Karui chief of the Rongokurai tribe. Dead, he resides in the Halls of the Dead, where he is met in the Ancestor league (3.22). His dialogue sheds light on very ancient times." },
+    text: "A Karui chief of the Rongokurai tribe. Dead, he resides in the Halls of the Dead, where he is met in the Ancestor league. His dialogue sheds light on very ancient times." },
   uzaza: { kind: "Character", title: "Uzaza and Putembo", terms: ["Uzaza", "Putembo"],
     text: "Kings of the primeval civilisation. Uzaza, the “First King”, is its founder: he led his people towards their future land during a harsh winter. Putembo, later, was a tyrant who had stone cut for his fortress; he was overthrown by his slave Aul. Both are known through unique rings bearing their names." }
 };
